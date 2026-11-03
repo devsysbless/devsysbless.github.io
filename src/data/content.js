@@ -69,10 +69,10 @@ export const SERVICES = [
     icon: MonitorSmartphone,
     title: 'Aplikasi Sesuai Kebutuhan',
     plain:
-      'Web, HP, maupun komputer — aplikasi yang mengikuti cara kerja usaha Anda, bukan Anda yang dipaksa mengikuti aplikasinya.',
+      'Aplikasi Cross-Platform: Responsive Web (PWA), Mobile & Desktop — aplikasi yang mengikuti cara kerja usaha Anda, bukan Anda yang dipaksa mengikuti aplikasinya.',
     examples: [
-      'Aplikasi web & dashboard admin',
-      'Aplikasi HP (Android & iOS)',
+      'Responsive web (PWA) & dashboard admin',
+      'Aplikasi mobile (Android & iOS)',
       'Aplikasi desktop (Windows)',
       'Kasir, stok, pemesanan & absensi',
     ],
@@ -261,7 +261,7 @@ export const FAQ = [
   },
   {
     q: 'Apakah hanya bisa membuat website?',
-    a: 'Tidak. Selain aplikasi web, kami juga membuat aplikasi HP (Android & iOS) dan aplikasi desktop untuk komputer kantor. Kami bantu pilihkan bentuk yang paling pas dengan kebutuhan dan anggaran — sering kali satu sistem bisa dipakai dari komputer dan HP sekaligus.',
+    a: 'Tidak. Kami membuat aplikasi cross-platform: responsive web (PWA), mobile (Android & iOS), dan desktop untuk komputer kantor. Kami bantu pilihkan bentuk yang paling pas dengan kebutuhan dan anggaran — sering kali satu sistem bisa dipakai dari komputer dan HP sekaligus.',
   },
   {
     q: 'Berapa biayanya?',
