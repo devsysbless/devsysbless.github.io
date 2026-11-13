@@ -4,7 +4,6 @@ import Hero from './components/Hero.jsx'
 import ProblemFinder from './components/ProblemFinder.jsx'
 import Services from './components/Services.jsx'
 import Principles from './components/Principles.jsx'
-import Journey from './components/Journey.jsx'
 import VisionMission from './components/VisionMission.jsx'
 import Process from './components/Process.jsx'
 import Office from './components/Office.jsx'
@@ -48,7 +47,6 @@ export default function App() {
         <ProblemFinder />
         <Services />
         <Principles />
-        <Journey />
         <VisionMission />
         <Process />
         <Office />

@@ -10,7 +10,7 @@ export default function Principles() {
         </SectionHead>
 
         <div className="principles">
-          {PRINCIPLES.map(({ letter, icon: Icon, title, desc }, i) => (
+          {PRINCIPLES.map(({ letter, icon: Icon, title, desc, highlight }, i) => (
             <article key={title} className="principle reveal" style={{ transitionDelay: `${i * 70}ms` }}>
               <span className="principle-letter" aria-hidden="true">
                 {letter}
@@ -20,6 +20,7 @@ export default function Principles() {
                   <Icon size={18} /> {title}
                 </h3>
                 <p>{desc}</p>
+                {highlight && <span className="principle-badge">{highlight}</span>}
               </div>
             </article>
           ))}

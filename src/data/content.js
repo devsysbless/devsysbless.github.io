@@ -10,10 +10,6 @@ import {
   Target,
   KeyRound,
   HeartHandshake,
-  School,
-  GraduationCap,
-  Briefcase,
-  Rocket,
   MessageCircle,
   FileText,
   Hammer,
@@ -44,16 +40,8 @@ export const PRIVACY_NOTE =
 export const NAV = [
   { href: '#layanan', label: 'Layanan' },
   { href: '#prinsip', label: 'Prinsip' },
-  { href: '#perjalanan', label: 'Perjalanan' },
   { href: '#visi-misi', label: 'Visi & Misi' },
   { href: '#faq', label: 'FAQ' },
-]
-
-export const HERO_STATS = [
-  { value: String(YEARS_EXPERIENCE), unit: 'tahun', label: 'pengalaman di dunia IT' },
-  { value: '4', unit: 'peran', label: 'developer, engineer, DevOps & data' },
-  { value: '1', unit: 'pintu', label: 'satu kontak untuk semua urusan sistem' },
-  { value: '100', unit: '%', label: 'kode & akses jadi milik Anda' },
 ]
 
 export const HERO_STATUS = [
@@ -195,6 +183,7 @@ export const PRINCIPLES = [
     letter: 'S',
     icon: KeyRound,
     title: 'Serah Terima Penuh',
+    highlight: '100% kode & akses jadi milik Anda',
     desc: 'Kode sumber, akses server, dan dokumentasi diserahkan ke Anda. Anda tidak "tersandera" oleh vendor — termasuk oleh kami.',
   },
   {
@@ -203,36 +192,6 @@ export const PRINCIPLES = [
     title: 'Setia Mendampingi',
     desc: 'Selesai dibuat bukan berarti selesai urusan. Ada masa garansi dan pilihan perawatan rutin agar sistem tetap sehat.',
   },
-]
-
-export const JOURNEY = [
-  {
-    icon: School,
-    title: 'SMK — Teknik Komputer & Jaringan',
-    desc: 'Belajar dari akar: merakit komputer, memasang kabel jaringan, mengatur router dan server. Fondasi untuk memahami "jeroan" setiap sistem.',
-  },
-  {
-    icon: GraduationCap,
-    title: 'S1 — Sistem Informasi',
-    desc: 'Mempelajari bagaimana teknologi melayani bisnis: analisis proses kerja, perancangan database, dan rekayasa perangkat lunak.',
-  },
-  {
-    icon: Briefcase,
-    title: 'Dunia Kerja — 4 Peran Sekaligus',
-    desc: 'Merangkap software developer, software engineer, DevOps, dan data admin. Membangun aplikasi, menjaga server tetap hidup, dan merawat data perusahaan.',
-  },
-  {
-    icon: Rocket,
-    title: 'Lahirnya Dev Sys Bless',
-    desc: 'Seluruh pengalaman itu dikemas menjadi layanan untuk usaha Anda, dengan satu tujuan: teknologi yang memudahkan, bukan menyusahkan.',
-    current: true,
-  },
-]
-
-export const NAME_MEANING = [
-  { word: 'Dev', meaning: 'Development', desc: 'membangun aplikasi' },
-  { word: 'Sys', meaning: 'System', desc: 'merawat server & data' },
-  { word: 'Bless', meaning: 'Berkah', desc: 'hasil yang membawa manfaat' },
 ]
 
 export const VISION =

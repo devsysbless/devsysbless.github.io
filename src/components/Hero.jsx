@@ -1,5 +1,5 @@
 import { ArrowRight, CircleCheck, Sparkles } from 'lucide-react'
-import { HERO_STATS, HERO_STATUS, SITE, YEARS_EXPERIENCE } from '../data/content.js'
+import { HERO_STATUS, SITE, YEARS_EXPERIENCE } from '../data/content.js'
 
 export default function Hero() {
   return (
@@ -51,19 +51,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="container">
-        <dl className="stats reveal">
-          {HERO_STATS.map((s) => (
-            <div key={s.label} className="stat">
-              <dt>
-                {s.value}
-                <span>{s.unit}</span>
-              </dt>
-              <dd>{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
   )
 }

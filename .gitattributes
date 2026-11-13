@@ -1,0 +1,33 @@
+# These conf files are only ever consumed by Linux containers (bind-mounted
+# straight into them, some are also `.`-sourced directly by /bin/sh
+# entrypoints - see py_psak_deploy/images/vasicek/entrypoint.sh). A CRLF line
+# ending anywhere in one of these breaks that on Windows checkouts, no
+# matter what a given machine's global core.autocrlf is set to - eol=lf
+# below forces git to always check these out with LF, overriding that.
+#
+# This only fixes files going through git (clone/checkout/pull/`git add
+# --renormalize .`). It does NOT stop an editor from re-inserting CRLF while
+# you're actively typing and saving - pair this with .editorconfig
+# (end_of_line = lf) so editors that respect EditorConfig (VS Code does
+# natively) don't reintroduce it in the first place.
+
+* text=auto eol=lf
+
+*.sh          text eol=lf
+*.env         text eol=lf
+*.env.example text eol=lf
+*.cfg         text eol=lf
+*.conf        text eol=lf
+*.ini         text eol=lf
+*.py          text eol=lf
+*.json        text eol=lf
+*.js          text eol=lf
+*.html        text eol=lf
+*.yml         text eol=lf
+*.yaml        text eol=lf
+
+# Certs/binary - never touch line endings on these.
+ssl/* -text
+*.pem -text
+*.key -text
+*.crt -text
