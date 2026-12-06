@@ -26,6 +26,11 @@ export default function Hero() {
               Saya butuh apa, ya?
             </a>
           </div>
+          <ul className="hero-assurances">
+            <li>Prototipe gratis</li>
+            <li>Bayar per tahap</li>
+            <li>Kode jadi milik Anda</li>
+          </ul>
         </div>
 
         <div className="hero-card reveal" aria-label="Contoh kondisi sistem yang sehat">

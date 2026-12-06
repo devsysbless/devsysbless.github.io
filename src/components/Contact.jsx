@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Mail, Send, Copy, Check, CircleCheck, CircleAlert } from 'lucide-react'
 import { CONTACT_NEEDS, PRIVACY_NOTE, SITE } from '../data/content.js'
 import { apiEnabled, sendContact } from '../lib/api.js'
@@ -27,6 +27,15 @@ export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+
+  // Pilihan dari section Paket & Promo mengisi kolom "Yang Anda butuhkan"
+  useEffect(() => {
+    const onPick = (e) => {
+      if (CONTACT_NEEDS.includes(e.detail)) setForm((f) => ({ ...f, need: e.detail }))
+    }
+    window.addEventListener('dsb:need', onPick)
+    return () => window.removeEventListener('dsb:need', onPick)
+  }, [])
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value })
 

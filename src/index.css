@@ -1573,3 +1573,273 @@ button {
     height: 52px;
   }
 }
+
+/* ============================================================
+   Paket & Promo
+   ============================================================ */
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.hero-assurances {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.hero-assurances li::before {
+  content: '✓';
+  margin-right: 6px;
+  color: var(--ok);
+  font-weight: 800;
+}
+
+.offer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.offer-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.offer-card > p {
+  color: var(--text-muted);
+}
+
+.offer-card .btn {
+  margin-top: 22px;
+}
+
+.offer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.free-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #92580a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+:root[data-theme='dark'] .free-tag {
+  color: var(--accent);
+}
+
+.offer-badge {
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.offer-subhead {
+  margin: 56px 0 22px;
+  text-align: center;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.package {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.package.is-featured {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.package-flag {
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+:root[data-theme='dark'] .package-flag {
+  color: #062b28;
+}
+
+.package h4 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.package-for {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.package-price {
+  margin-top: 16px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.package-price small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.package-price-empty {
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.package-duration {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.package .check-list {
+  flex: 1;
+  margin-bottom: 22px;
+}
+
+.guarantees {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+}
+
+.guarantees li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.guarantees li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.guarantees strong,
+.guarantees small {
+  display: block;
+}
+
+.guarantees strong {
+  color: var(--text);
+}
+
+.guarantees small {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.worktime {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 28px;
+  padding: 26px 28px;
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, #0b3f3b, #0f766e);
+  color: #ecfdf9;
+}
+
+.worktime-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--accent);
+}
+
+.worktime-body {
+  flex: 1;
+}
+
+.worktime h3 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.worktime p {
+  color: rgb(236 253 249 / 0.85);
+  font-size: 0.95rem;
+}
+
+.worktime-days {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.worktime-days li {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #2b1a00;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.offer-honesty {
+  max-width: 680px;
+  margin: 28px auto 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 900px) {
+  .guarantees {
+    grid-template-columns: 1fr;
+  }
+
+  .worktime {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

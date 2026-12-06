@@ -39,6 +39,7 @@ export const PRIVACY_NOTE =
 
 export const NAV = [
   { href: '#layanan', label: 'Layanan' },
+  { href: '#paket', label: 'Paket' },
   { href: '#prinsip', label: 'Prinsip' },
   { href: '#visi-misi', label: 'Visi & Misi' },
   { href: '#faq', label: 'FAQ' },
@@ -213,6 +214,87 @@ export const PROCESS = [
   { icon: LifeBuoy, title: 'Dampingi & Rawat', desc: 'Masa garansi perbaikan, plus pilihan perawatan bulanan bila dibutuhkan.' },
 ]
 
+// ============================================================
+// Paket & promosi (section #paket)
+// Prinsip: tidak ada harga coret, countdown, atau testimoni rekaan.
+// Harga `price` = batas bawah ("mulai dari"); harga akhir tetap lewat usulan tertulis.
+// Kosongkan bila belum mau ditampilkan: tampil "Estimasi tertulis sebelum mulai".
+// ============================================================
+export const OFFERS = {
+  eyebrow: 'Paket & Promo',
+  title: 'Lihat dulu hasilnya, baru putuskan',
+  lead: 'Teknologi AI membuat pekerjaan dasar jauh lebih cepat. Penghematannya kami kembalikan ke Anda dalam bentuk risiko yang lebih kecil: coba dulu, harga jelas, bayar bertahap.',
+  // Alasan di balik harga — orang percaya harga yang ada alasannya
+  honesty:
+    'Kami memakai AI untuk mempercepat pekerjaan, lalu setiap hasilnya diperiksa dan diarahkan langsung oleh praktisi berpengalaman. Cepat, tapi tetap ada manusia yang bertanggung jawab.',
+}
+
+// Langkah pertama tanpa biaya — mengurangi rasa takut "salah beli"
+export const FREE_STARTERS = [
+  {
+    id: 'prototipe',
+    need: 'Prototipe gratis (1–2 minggu)',
+    title: 'Prototipe Gratis',
+    badge: 'Paling populer untuk dicoba',
+    desc: 'Ceritakan satu masalah. Dalam 1–2 minggu Anda menerima contoh tampilan yang bisa diklik, supaya bisa menilai sendiri sebelum bayar apa pun.',
+    points: ['Satu alur kerja utama', 'Tanpa kewajiban melanjutkan', 'Boleh dibawa ke tim lain'],
+    cta: 'Minta prototipe',
+  },
+  {
+    id: 'cek-ringan',
+    need: 'Cek kesehatan IT',
+    title: 'Cek Kesehatan IT Ringan',
+    desc: 'Sesi ngobrol santai tentang sistem yang Anda pakai sekarang, ditutup ringkasan tertulis: apa yang aman, apa yang berisiko, apa yang bisa ditunda.',
+    points: ['Ringkasan tertulis sederhana', 'Tanpa istilah teknis', 'Cocok untuk aplikasi buatan vendor'],
+    cta: 'Jadwalkan cek',
+  },
+]
+
+export const PACKAGES = [
+  {
+    id: 'mulai',
+    need: 'Aplikasi (web / HP / desktop)',
+    name: 'Mulai',
+    for: 'Satu masalah yang jelas',
+    price: 'Rp 8 juta',
+    duration: '± 4–6 minggu',
+    points: ['Satu aplikasi / satu otomasi', 'Responsive web (PWA)', 'Demo di setiap tahap', 'Serah terima kode & akses'],
+  },
+  {
+    id: 'bisnis',
+    need: 'Aplikasi (web / HP / desktop)',
+    name: 'Bisnis',
+    for: 'Usaha yang ingin rapi menyeluruh',
+    price: 'Rp 30 juta',
+    duration: '± 2–4 bulan',
+    featured: true,
+    points: ['Beberapa modul saling terhubung', 'Web + mobile / desktop', 'Server, backup & monitoring', 'Pelatihan tim', 'Garansi + perawatan awal'],
+  },
+  {
+    id: 'khusus',
+    need: 'Belum tahu, mau konsultasi',
+    name: 'Khusus',
+    for: 'Kebutuhan besar atau tidak biasa',
+    price: '',
+    duration: 'Sesuai usulan tertulis',
+    points: ['Dirancang dari nol bersama Anda', 'Dipecah per tahap sesuai anggaran', 'Integrasi sistem yang sudah ada'],
+  },
+]
+
+// Pembalik risiko — setiap janji harus benar-benar ditepati
+export const GUARANTEES = [
+  { icon: 'wallet', title: 'Bayar per tahap', desc: 'Dibayar setelah Anda melihat demo, bukan lunas di depan.' },
+  { icon: 'key', title: 'Kode milik Anda', desc: '100% kode & akses diserahkan. Tidak ada jebakan vendor.' },
+  { icon: 'shield', title: 'Garansi perbaikan', desc: 'Ada masa garansi setelah serah terima, tertulis di usulan.' },
+]
+
+// Jam kerja yang jujur — durasi paket di atas sudah memperhitungkan ini.
+export const WORK_SCHEDULE = {
+  title: 'Catatan waktu pengerjaan',
+  desc: 'Proyek dikerjakan 2 hari dalam seminggu, yaitu hari Sabtu dan Minggu. Estimasi durasi di atas sudah memperhitungkan jadwal ini, sehingga Anda tahu sejak awal kapan hasil bisa dilihat.',
+  days: ['Sabtu', 'Minggu'],
+}
+
 export const FAQ = [
   {
     q: 'Saya sama sekali tidak paham teknologi. Apakah bisa?',
@@ -224,7 +306,11 @@ export const FAQ = [
   },
   {
     q: 'Berapa biayanya?',
-    a: 'Tergantung besar-kecilnya kebutuhan. Konsultasi awal gratis, dan sebelum mulai Anda akan menerima usulan tertulis berisi rincian biaya. Pekerjaan juga bisa dibagi beberapa tahap agar sesuai anggaran.',
+    a: 'Tergantung besar-kecilnya kebutuhan, tapi tidak ada biaya kejutan. Konsultasi dan prototipe awal gratis, lalu Anda menerima usulan tertulis berisi lingkup, durasi, dan rincian biaya sebelum bayar apa pun. Pembayaran dibagi per tahap setelah demo. Lihat bagian Paket untuk gambarannya.',
+  },
+  {
+    q: 'Katanya dibuat dengan AI. Apakah kualitasnya terjamin?',
+    a: 'AI kami pakai untuk mempercepat pekerjaan rutin, bukan untuk menggantikan tanggung jawab. Setiap hasil diperiksa dan diarahkan praktisi berpengalaman, diuji, lalu didokumentasikan. Karena kodenya diserahkan ke Anda, kualitasnya bisa diperiksa siapa pun kapan pun.',
   },
   {
     q: 'Usaha saya masih kecil. Apakah layak?',
@@ -236,11 +322,15 @@ export const FAQ = [
   },
   {
     q: 'Bagaimana kalau ada masalah setelah selesai?',
-    a: 'Setiap proyek punya masa garansi perbaikan. Setelah itu tersedia pilihan perawatan bulanan, atau bantuan per kejadian bila diperlukan.',
+    a: 'Setiap proyek punya masa garansi perbaikan. Setelah itu tersedia pilihan perawatan bulanan mulai dari Rp 500 ribu (backup, pemantauan, dan perbaikan kecil), atau bantuan per kejadian bila diperlukan.',
   },
   {
     q: 'Bisa melanjutkan aplikasi buatan vendor lain?',
     a: 'Bisa. Kami mulai dengan "Cek Kesehatan IT" untuk melihat kondisinya, lalu memberi pilihan yang jujur: dilanjutkan, diperbaiki, atau dibangun ulang.',
+  },
+  {
+    q: 'Kapan proyek saya dikerjakan?',
+    a: 'Pengerjaan dilakukan 2 hari dalam seminggu, yaitu Sabtu dan Minggu. Karena itu setiap usulan tertulis mencantumkan estimasi durasi yang sudah memperhitungkan jadwal ini, dan Anda melihat perkembangannya lewat demo di tiap tahap.',
   },
   {
     q: 'Kerjanya online atau datang ke lokasi?',
@@ -285,4 +375,5 @@ export const CONTACT_NEEDS = [
   'Aplikasi pemantau jaringan',
   'Cek kesehatan IT',
   'Belum tahu, mau konsultasi',
+  'Prototipe gratis (1–2 minggu)',
 ]

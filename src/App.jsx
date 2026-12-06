@@ -3,6 +3,7 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import ProblemFinder from './components/ProblemFinder.jsx'
 import Services from './components/Services.jsx'
+import Offers from './components/Offers.jsx'
 import Principles from './components/Principles.jsx'
 import VisionMission from './components/VisionMission.jsx'
 import Process from './components/Process.jsx'
@@ -47,6 +48,7 @@ export default function App() {
         <Hero />
         <ProblemFinder />
         <Services />
+        <Offers />
         <Principles />
         <VisionMission />
         <Process />
