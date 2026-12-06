@@ -1,5 +1,5 @@
 // Tombol WhatsApp melayang di pojok kanan bawah layar
-const WA_NUMBER = '6288801915461' // 088801915461 dalam format internasional
+const WA_NUMBER = '6285280096095' // 085280096095 dalam format internasional
 
 export default function WhatsAppButton() {
   return (
