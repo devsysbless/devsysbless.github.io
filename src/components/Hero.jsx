@@ -1,5 +1,6 @@
 import { ArrowRight, CircleCheck, Sparkles } from 'lucide-react'
-import { HERO_STATUS, SITE, YEARS_EXPERIENCE } from '../data/content.js'
+import { HERO_STATUS, SITE } from '../data/content.js'
+import { CAREER_START_YEAR } from '../data/experience.js'
 
 export default function Hero() {
   return (
@@ -15,8 +16,8 @@ export default function Hero() {
           </h1>
           <p className="hero-sub">
             {SITE.name} membantu usaha kecil hingga menengah merapikan urusan teknologi — dari aplikasi, otomasi,
-            server, sampai data. Dijelaskan dengan bahasa sehari-hari, dikerjakan langsung oleh praktisi berpengalaman{' '}
-            {YEARS_EXPERIENCE} tahun.
+            server, sampai data. Dijelaskan dengan bahasa sehari-hari, dikerjakan langsung oleh praktisi yang
+            berkecimpung di dunia IT sejak {CAREER_START_YEAR}.
           </p>
           <div className="hero-cta">
             <a href="#kontak" className="btn btn-primary">

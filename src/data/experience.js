@@ -1,5 +1,3 @@
-// Tahun mulai berkecimpung di dunia IT (masuk SMK TKJ).
-// Lama pengalaman dihitung otomatis supaya selalu update tiap tahun.
+// Tahun mulai berkecimpung di dunia IT (masuk SMK TKJ), bukan lama kerja profesional.
+// Karena itu ditampilkan sebagai "sejak 2011", bukan "berpengalaman N tahun".
 export const CAREER_START_YEAR = 2011
-
-export const yearsOfExperience = (now = new Date()) => now.getFullYear() - CAREER_START_YEAR

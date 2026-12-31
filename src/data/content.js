@@ -16,10 +16,6 @@ import {
   PackageCheck,
   LifeBuoy,
 } from 'lucide-react'
-import { yearsOfExperience } from './experience.js'
-
-// Lama pengalaman (tahun sekarang − 2011), dihitung saat halaman dibuka
-export const YEARS_EXPERIENCE = yearsOfExperience()
 
 // ============================================================
 // Data utama usaha — ubah di sini, tampilan ikut berubah.
