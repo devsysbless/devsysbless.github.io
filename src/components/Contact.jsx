@@ -1,41 +1,48 @@
 import { useEffect, useState } from 'react'
 import { Mail, Send, Copy, Check, CircleCheck, CircleAlert } from 'lucide-react'
-import { CONTACT_NEEDS, PRIVACY_NOTE, SITE } from '../data/content.js'
+import { SITE } from '../data/content.js'
+import { useContent, useLang } from '../i18n.jsx'
 import { apiEnabled, sendContact } from '../lib/api.js'
 import { GithubIcon } from './shared.jsx'
 
-const EMPTY_FORM = { name: '', email: '', phone: '', business: '', need: CONTACT_NEEDS[0], story: '', website: '' }
+const EMPTY_FORM = { name: '', email: '', phone: '', business: '', need: '', story: '', website: '' }
 
-function mailtoLink(form) {
-  const subject = `[Konsultasi] ${form.need} — ${form.name}`
+function mailtoLink(form, t, needLabel) {
+  const subject = `[${t.subject}] ${needLabel} — ${form.name}`
   const body = [
-    `Halo ${SITE.name},`,
+    `${t.hello} ${SITE.name},`,
     '',
-    `Nama: ${form.name}`,
-    `Telepon / WA: ${form.phone || '-'}`,
-    `Usaha: ${form.business || '-'}`,
-    `Kebutuhan: ${form.need}`,
+    `${t.name}: ${form.name}`,
+    `${t.phone}: ${form.phone || '-'}`,
+    `${t.business}: ${form.business || '-'}`,
+    `${t.need}: ${needLabel}`,
     '',
-    'Cerita singkat:',
+    `${t.story}:`,
     form.story,
   ].join('\n')
   return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 export default function Contact() {
-  const [form, setForm] = useState(EMPTY_FORM)
+  const { CONTACT_NEEDS, ERRORS, PRIVACY_NOTE, UI } = useContent()
+  const { lang } = useLang()
+  const t = UI.contact
+  const emptyForm = { ...EMPTY_FORM, need: CONTACT_NEEDS[0].value }
+  const [form, setForm] = useState(emptyForm)
   const [status, setStatus] = useState('idle') // idle | sending | success | error
-  const [error, setError] = useState('')
+  const [error, setError] = useState('') // kode error, lihat ERRORS di content.*.js
   const [copied, setCopied] = useState(false)
 
   // Pilihan dari section Paket & Promo mengisi kolom "Yang Anda butuhkan"
   useEffect(() => {
     const onPick = (e) => {
-      if (CONTACT_NEEDS.includes(e.detail)) setForm((f) => ({ ...f, need: e.detail }))
+      if (CONTACT_NEEDS.some((n) => n.value === e.detail)) setForm((f) => ({ ...f, need: e.detail }))
     }
     window.addEventListener('dsb:need', onPick)
     return () => window.removeEventListener('dsb:need', onPick)
-  }, [])
+  }, [CONTACT_NEEDS])
+
+  const mailto = mailtoLink(form, t.mail, CONTACT_NEEDS.find((n) => n.value === form.need).label)
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value })
 
@@ -43,22 +50,22 @@ export default function Contact() {
     e.preventDefault()
     // Tanpa backend: susun email siap kirim lewat aplikasi email pengunjung
     if (!apiEnabled) {
-      window.location.href = mailtoLink(form)
+      window.location.href = mailto
       return
     }
     setStatus('sending')
     setError('')
     try {
-      await sendContact(form)
+      await sendContact(form, lang)
       setStatus('success')
     } catch (err) {
-      setError(err.message)
+      setError(err.code || 'offline')
       setStatus('error')
     }
   }
 
   const reset = () => {
-    setForm(EMPTY_FORM)
+    setForm(emptyForm)
     setStatus('idle')
   }
 
@@ -77,18 +84,15 @@ export default function Contact() {
       <div className="container">
         <div className="contact reveal">
           <div className="contact-info">
-            <span className="eyebrow eyebrow-light">Konsultasi gratis</span>
-            <h2>Ceritakan masalah Anda. Kami bantu terjemahkan jadi solusi.</h2>
-            <p>
-              Tidak perlu menyiapkan dokumen teknis. Cukup ceritakan apa yang mengganggu usaha Anda hari ini — balasan
-              berisi saran awal, tanpa kewajiban apa pun.
-            </p>
+            <span className="eyebrow eyebrow-light">{t.eyebrow}</span>
+            <h2>{t.title}</h2>
+            <p>{t.lead}</p>
 
             <div className="contact-links">
               <div className="contact-link">
                 <Mail size={20} />
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-                <button className="icon-btn icon-btn-light" onClick={copyEmail} aria-label="Salin alamat email">
+                <button className="icon-btn icon-btn-light" onClick={copyEmail} aria-label={t.copyEmail}>
                   {copied ? <Check size={16} /> : <Copy size={16} />}
                 </button>
               </div>
@@ -104,70 +108,73 @@ export default function Contact() {
           {status === 'success' ? (
             <div className="contact-form form-success" role="status">
               <CircleCheck size={48} />
-              <h3>Pesan terkirim!</h3>
+              <h3>{t.successTitle}</h3>
               <p>
-                Terima kasih, {form.name}. Kami sudah menerima cerita Anda dan akan membalas ke <strong>{form.email}</strong>{' '}
-                secepatnya.
+                {t.successBefore(form.name)}
+                <strong>{form.email}</strong>
+                {t.successAfter}
               </p>
               <button type="button" className="btn btn-ghost" onClick={reset}>
-                Kirim pesan lain
+                {t.sendAnother}
               </button>
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit}>
               <label>
-                Nama Anda
-                <input required maxLength={100} value={form.name} onChange={update('name')} placeholder="mis. Budi" />
+                {t.name}
+                <input required maxLength={100} value={form.name} onChange={update('name')} placeholder={t.namePlaceholder} />
               </label>
               <div className="form-row">
                 <label>
-                  Email
+                  {t.email}
                   <input
                     required
                     type="email"
                     maxLength={254}
                     value={form.email}
                     onChange={update('email')}
-                    placeholder="nama@email.com"
+                    placeholder={t.emailPlaceholder}
                   />
                 </label>
                 <label>
-                  Telepon / WA <span className="optional">(opsional)</span>
+                  {t.phone} <span className="optional">{t.optional}</span>
                   <input
                     type="tel"
                     maxLength={30}
                     value={form.phone}
                     onChange={update('phone')}
-                    placeholder="08xx-xxxx-xxxx"
+                    placeholder={t.phonePlaceholder}
                   />
                 </label>
               </div>
               <label>
-                Nama / jenis usaha <span className="optional">(opsional)</span>
+                {t.business} <span className="optional">{t.optional}</span>
                 <input
                   maxLength={150}
                   value={form.business}
                   onChange={update('business')}
-                  placeholder="mis. Toko bangunan, klinik, kafe"
+                  placeholder={t.businessPlaceholder}
                 />
               </label>
               <label>
-                Yang Anda butuhkan
+                {t.need}
                 <select value={form.need} onChange={update('need')}>
                   {CONTACT_NEEDS.map((n) => (
-                    <option key={n}>{n}</option>
+                    <option key={n.value} value={n.value}>
+                      {n.label}
+                    </option>
                   ))}
                 </select>
               </label>
               <label>
-                Ceritakan singkat masalahnya
+                {t.story}
                 <textarea
                   required
                   rows={4}
                   maxLength={5000}
                   value={form.story}
                   onChange={update('story')}
-                  placeholder="mis. Setiap akhir bulan admin kami butuh 3 hari untuk rekap penjualan dari 4 cabang…"
+                  placeholder={t.storyPlaceholder}
                 />
               </label>
 
@@ -183,20 +190,16 @@ export default function Contact() {
                 <div className="form-error" role="alert">
                   <CircleAlert size={18} />
                   <span>
-                    {error} Atau <a href={mailtoLink(form)}>kirim lewat aplikasi email</a>.
+                    {ERRORS[error]} {t.or} <a href={mailto}>{t.viaEmailApp}</a>.
                   </span>
                 </div>
               )}
 
               <button type="submit" className="btn btn-accent btn-block" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Mengirim…' : apiEnabled ? 'Kirim Pesan' : 'Kirim lewat Email'}
+                {status === 'sending' ? t.sending : apiEnabled ? t.send : t.sendByEmail}
                 <Send size={18} />
               </button>
-              <p className="form-note">
-                {apiEnabled
-                  ? 'Pesan langsung terkirim ke kami. Anda akan menerima email konfirmasi.'
-                  : 'Tombol ini akan membuka aplikasi email Anda dengan pesan yang sudah tersusun.'}
-              </p>
+              <p className="form-note">{apiEnabled ? t.noteApi : t.noteMailto}</p>
               {apiEnabled && <p className="form-note privacy-note">{PRIVACY_NOTE}</p>}
             </form>
           )}

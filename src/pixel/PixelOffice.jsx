@@ -21,7 +21,7 @@ function currentTheme() {
  * agents:   [{ id: 'resepsionis' | 'analis' | 'asisten', name, role, status, bubble? }]
  * visitors: [{ id, label? }] — muncul dari pintu, berjalan di lobi, keluar saat hilang dari daftar
  */
-export default function PixelOffice({ agents, visitors = [], selectedId, onAgentClick, label }) {
+export default function PixelOffice({ agents, visitors = [], selectedId, onAgentClick, label, statusText = STATUS_TEXT }) {
   const canvasRef = useRef(null)
   const sceneRef = useRef({ agents, selectedId, visitors: new Map() })
   const labelRefs = useRef(new Map())
@@ -201,7 +201,7 @@ export default function PixelOffice({ agents, visitors = [], selectedId, onAgent
               style={{ left: pct(center, W), top: pct(d.y + 18, H) }}
               onClick={() => onAgentClick?.(a.id)}
               disabled={!onAgentClick}
-              aria-label={`${a.name}, ${a.role}, ${STATUS_TEXT[a.status] || a.status}`}
+              aria-label={`${a.name}, ${a.role}, ${statusText[a.status] || a.status}`}
             >
               <span className="po-dot" aria-hidden="true" />
               {a.name}

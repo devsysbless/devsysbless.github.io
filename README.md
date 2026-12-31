@@ -26,14 +26,19 @@ Pencatatan kunjungan dan formulir kontak memakai backend FastAPI di folder
 
 ## Mengubah isi website
 
-Hampir semua teks (tagline, layanan, visi & misi, FAQ, email, dll.) ada di satu file:
-[`src/data/content.js`](src/data/content.js). Ubah di sana, tampilan otomatis ikut berubah.
+Website tersedia dalam bahasa Inggris (default) dan Indonesia. Teksnya ada di dua file dengan susunan yang sama:
+[`src/data/content.en.js`](src/data/content.en.js) dan [`src/data/content.id.js`](src/data/content.id.js).
+**Setiap perubahan harus dibuat di keduanya.** Email dan link GitHub ada di [`src/data/content.js`](src/data/content.js).
+Judul & deskripsi untuk Google / preview link ada di `index.html` (bahasa Inggris).
 
 ## Struktur
 
 ```
 src/
-├── data/content.js     # semua konten
+├── data/content.js     # email, link, daftar bahasa & bahasa default
+├── data/content.en.js  # teks bahasa Inggris
+├── data/content.id.js  # teks bahasa Indonesia
+├── i18n.jsx            # pilihan bahasa yang sedang aktif
 ├── components/         # satu file per bagian halaman
 ├── App.jsx             # urutan bagian halaman
 └── index.css           # gaya & tema terang/gelap

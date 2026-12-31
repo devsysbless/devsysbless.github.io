@@ -96,6 +96,11 @@ export function startTracking() {
     })
 }
 
+// Error dengan kode; teksnya diambil dari ERRORS di content.<bahasa>.js
+function apiError(code) {
+  return Object.assign(new Error(code), { code })
+}
+
 // Asisten AI di kantor pixel. Hanya isi percakapan (sudah disamarkan) yang dikirim — tanpa visitor_id.
 export async function getAssistantStatus() {
   if (!apiEnabled) return { enabled: false }
@@ -107,33 +112,35 @@ export async function getAssistantStatus() {
   }
 }
 
-export async function askAssistant(messages) {
+export async function askAssistant(messages, lang) {
   let res
   try {
     res = await fetch(`${API_URL}/api/assistant/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify({ messages, lang }),
     })
   } catch {
-    throw new Error('Tidak bisa terhubung. Periksa koneksi internet Anda.')
+    throw apiError('offline')
   }
-  const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Asisten sedang sibuk. Coba lagi sebentar.')
-  return data.reply
+  if (!res.ok) throw apiError(res.status === 429 ? 'chatLimit' : 'chatBusy')
+  return (await res.json()).reply
 }
 
-export async function sendContact(form) {
-  const res = await fetch(`${API_URL}/api/contact`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...form, ...getVisitContext() }),
-  })
-  const data = await res.json().catch(() => ({}))
-  if (!res.ok) {
-    const detail = typeof data.detail === 'string' ? data.detail : null
-    if (res.status === 422) throw new Error(detail || 'Periksa kembali isian Anda, terutama alamat email.')
-    throw new Error(detail || 'Pesan gagal terkirim. Silakan coba lagi sebentar lagi.')
+export async function sendContact(form, lang) {
+  let res
+  try {
+    res = await fetch(`${API_URL}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...form, lang, ...getVisitContext() }),
+    })
+  } catch {
+    throw apiError('offline')
   }
-  return data
+  if (!res.ok) {
+    const codes = { 422: 'contactInvalid', 429: 'contactLimit' }
+    throw apiError(codes[res.status] || 'contactFailed')
+  }
+  return res.json().catch(() => ({}))
 }

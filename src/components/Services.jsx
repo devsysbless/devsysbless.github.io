@@ -1,14 +1,15 @@
 import { Check } from 'lucide-react'
-import { SERVICES } from '../data/content.js'
+import { useContent } from '../i18n.jsx'
 import { SectionHead } from './shared.jsx'
 
 export default function Services() {
+  const { SERVICES, UI } = useContent()
+  const t = UI.services
   return (
     <section className="section section-alt" id="layanan">
       <div className="container">
-        <SectionHead eyebrow="Layanan" title="Satu pintu, dari aplikasi sampai server">
-          Biasanya Anda perlu programmer, admin server, dan pengelola data yang berbeda-beda. Di sini,
-          semuanya ditangani oleh satu orang yang memahami gambaran utuhnya.
+        <SectionHead eyebrow={t.eyebrow} title={t.title}>
+          {t.lead}
         </SectionHead>
 
         <div className="grid grid-3">

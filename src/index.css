@@ -369,6 +369,45 @@ button {
   gap: 8px;
 }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.lang-switch button {
+  height: 100%;
+  min-width: 34px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.lang-switch button:hover {
+  color: var(--primary);
+}
+
+.lang-switch button.is-active {
+  background: var(--primary);
+  color: #fff;
+}
+
+:root[data-theme='dark'] .lang-switch button.is-active {
+  color: #062b28;
+}
+
 .menu-btn {
   display: none;
 }
@@ -1489,6 +1528,20 @@ button {
     padding: 0 16px;
   }
 
+  .navbar-inner {
+    gap: 12px;
+  }
+
+  .navbar .brand {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .lang-switch button {
+    min-width: 28px;
+    padding: 0 4px;
+  }
+
   .form-row {
     grid-template-columns: 1fr;
   }
@@ -1841,5 +1894,39 @@ button {
 @media (max-width: 640px) {
   .grid-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+/* HP sangat sempit: cukup logo agar pilihan bahasa tetap muat */
+@media (max-width: 350px) {
+  .navbar .brand span {
+    display: none;
+  }
+}
+
+/* Laptop kecil / tablet mendatar: rapatkan menu agar tidak patah baris */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .navbar-inner {
+    gap: 16px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a,
+  .navbar .brand {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 960px) {
+  .navbar-inner,
+  .nav-links {
+    gap: 11px;
+  }
+
+  .nav-links a:not(.btn) {
+    font-size: 0.85rem;
   }
 }

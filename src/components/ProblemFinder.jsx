@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { ArrowRight, Lightbulb, MousePointerClick } from 'lucide-react'
-import { PROBLEMS, SERVICES } from '../data/content.js'
+import { useContent } from '../i18n.jsx'
 import { SectionHead } from './shared.jsx'
 
 export default function ProblemFinder() {
+  const { PROBLEMS, SERVICES, UI } = useContent()
+  const t = UI.finder
   const [activeId, setActiveId] = useState(null)
   const active = PROBLEMS.find((p) => p.id === activeId)
   const service = active && SERVICES.find((s) => s.id === active.service)
@@ -12,8 +14,8 @@ export default function ProblemFinder() {
   return (
     <section className="section" id="masalah">
       <div className="container">
-        <SectionHead eyebrow="Pernah mengalami ini?" title="Klik masalah yang paling mirip dengan Anda">
-          Tidak perlu tahu istilah teknisnya. Pilih saja, nanti kami tunjukkan solusinya.
+        <SectionHead eyebrow={t.eyebrow} title={t.title}>
+          {t.lead}
         </SectionHead>
 
         <div className="finder reveal">
@@ -38,23 +40,23 @@ export default function ProblemFinder() {
                 <span className="tag">
                   <ServiceIcon size={16} /> {service.title}
                 </span>
-                <h3>Solusinya:</h3>
+                <h3>{t.solution}</h3>
                 <p>{active.answer}</p>
                 <div className="first-step">
                   <Lightbulb size={18} />
                   <div>
-                    <strong>Langkah pertama yang bisa Anda lakukan</strong>
+                    <strong>{t.firstStep}</strong>
                     <p>{active.firstStep}</p>
                   </div>
                 </div>
                 <a href="#kontak" className="btn btn-primary">
-                  Bahas masalah ini <ArrowRight size={18} />
+                  {t.cta} <ArrowRight size={18} />
                 </a>
               </div>
             ) : (
               <div className="finder-empty">
                 <MousePointerClick size={36} />
-                <p>Pilih salah satu masalah di samping untuk melihat solusinya.</p>
+                <p>{t.empty}</p>
               </div>
             )}
           </div>

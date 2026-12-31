@@ -189,7 +189,7 @@ Kalau belum muncul, tunggu 1–2 menit lalu tekan **Ctrl + F5** untuk memuat ula
 
 ## Cara memperbarui website di kemudian hari
 
-Setiap kali Anda mengubah isi website (misalnya menambah layanan di `src/data/content.js`),
+Setiap kali Anda mengubah isi website (misalnya menambah layanan di `src/data/content.en.js` dan `src/data/content.id.js`),
 cukup jalankan 3 perintah ini di terminal folder `devsysbless`:
 
 ```bash

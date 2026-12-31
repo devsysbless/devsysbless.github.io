@@ -1,23 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CircleAlert, Send, ShieldCheck } from 'lucide-react'
-import { OFFICE } from '../data/content.js'
+import { useContent, useLang } from '../i18n.jsx'
 import { askAssistant, getAssistantStatus } from '../lib/api.js'
 import { redact } from '../lib/redact.js'
 import PixelOffice from '../pixel/PixelOffice.jsx'
 
 const BUBBLE_MS = 6000
 const BUBBLE_CHARS = 90
-const YOU = [{ id: 'pengunjung-anda', label: OFFICE.you }]
-const ASSISTANT = OFFICE.agents.find((a) => a.id === 'asisten')
 
 const short = (text) => (text.length > BUBBLE_CHARS ? `${text.slice(0, BUBBLE_CHARS)}…` : text)
 
 export default function Office() {
+  const { ERRORS, OFFICE } = useContent()
+  const { lang } = useLang()
+  const assistant = OFFICE.agents.find((a) => a.id === 'asisten')
+  const visitors = useMemo(() => [{ id: 'pengunjung-anda', label: OFFICE.you }], [OFFICE])
   const [enabled, setEnabled] = useState(false)
   const [messages, setMessages] = useState([]) // { role, content, redacted? } — sapaan pembuka tidak ikut dikirim
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState('') // kode error, lihat ERRORS di content.*.js
   const [bubbles, setBubbles] = useState({})
   const logRef = useRef(null)
   const inputRef = useRef(null)
@@ -49,7 +51,7 @@ export default function Office() {
         status: a.id === 'asisten' && busy ? 'working' : 'idle',
         bubble: a.id === 'asisten' && busy ? OFFICE.typing : bubbles[a.id],
       })),
-    [busy, bubbles],
+    [OFFICE, busy, bubbles],
   )
 
   const send = async (raw) => {
@@ -63,11 +65,11 @@ export default function Office() {
     setError('')
     setBusy(true)
     try {
-      const reply = await askAssistant(next.map(({ role, content }) => ({ role, content })))
+      const reply = await askAssistant(next.map(({ role, content }) => ({ role, content })), lang)
       setMessages((m) => [...m, { role: 'assistant', content: reply }])
       say('asisten', short(reply))
     } catch (err) {
-      setError(err.message)
+      setError(err.code || 'chatBusy')
     } finally {
       setBusy(false)
     }
@@ -93,17 +95,23 @@ export default function Office() {
 
         <div className="office-grid">
           <div className="office-stage">
-            <PixelOffice agents={agents} visitors={YOU} onAgentClick={introduce} label={OFFICE.canvasLabel} />
+            <PixelOffice
+              agents={agents}
+              visitors={visitors}
+              onAgentClick={introduce}
+              label={OFFICE.canvasLabel}
+              statusText={OFFICE.agentStatus}
+            />
             <p className="office-hint">{OFFICE.hint}</p>
           </div>
 
           <div className="card office-chat">
             <div className="office-chat-head">
               <span className={`office-avatar ${busy ? 'is-busy' : ''}`} aria-hidden="true">
-                {ASSISTANT.name[0]}
+                {assistant.name[0]}
               </span>
               <div>
-                <strong>{ASSISTANT.name}</strong>
+                <strong>{assistant.name}</strong>
                 <span>{busy ? OFFICE.status.typing : OFFICE.status.online}</span>
               </div>
             </div>
@@ -137,7 +145,7 @@ export default function Office() {
               <p className="form-error" role="alert">
                 <CircleAlert size={16} />
                 <span>
-                  {error} <a href="#kontak">{OFFICE.contactCta}</a>
+                  {ERRORS[error]} <a href="#kontak">{OFFICE.contactCta}</a>
                 </span>
               </p>
             )}

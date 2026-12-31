@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarDays, Check, FlaskConical, KeyRound, ShieldCheck, Stethoscope, Wallet } from 'lucide-react'
-import { FREE_STARTERS, GUARANTEES, OFFERS, PACKAGES, WORK_SCHEDULE } from '../data/content.js'
+import { useContent } from '../i18n.jsx'
 import { SectionHead } from './shared.jsx'
 
 const STARTER_ICONS = { prototipe: FlaskConical, 'cek-ringan': Stethoscope }
@@ -11,6 +11,8 @@ function pickNeed(need) {
 }
 
 export default function Offers() {
+  const { FREE_STARTERS, GUARANTEES, OFFERS, PACKAGES, UI, WORK_SCHEDULE } = useContent()
+  const t = UI.offers
   return (
     <section className="section" id="paket">
       <div className="container">
@@ -28,7 +30,7 @@ export default function Offers() {
                   <div className="icon-box">
                     <Icon size={24} />
                   </div>
-                  <span className="free-tag">Gratis</span>
+                  <span className="free-tag">{t.free}</span>
                 </div>
                 {s.badge && <span className="offer-badge">{s.badge}</span>}
                 <h3>{s.title}</h3>
@@ -49,20 +51,20 @@ export default function Offers() {
         </div>
 
         {/* 2. Paket dengan lingkup & durasi yang jelas */}
-        <h3 className="offer-subhead reveal">Kalau sudah cocok, ini gambaran paketnya</h3>
+        <h3 className="offer-subhead reveal">{t.packagesTitle}</h3>
         <div className="grid grid-3 packages">
           {PACKAGES.map((p) => (
             <article key={p.id} className={`card package reveal ${p.featured ? 'is-featured' : ''}`}>
-              {p.featured && <span className="package-flag">Direkomendasikan</span>}
+              {p.featured && <span className="package-flag">{t.recommended}</span>}
               <h4>{p.name}</h4>
               <p className="package-for">{p.for}</p>
               <p className="package-price">
                 {p.price ? (
                   <>
-                    <small>mulai dari</small> {p.price}
+                    <small>{t.from}</small> {p.price}
                   </>
                 ) : (
-                  <span className="package-price-empty">Estimasi tertulis sebelum mulai</span>
+                  <span className="package-price-empty">{t.noPrice}</span>
                 )}
               </p>
               <p className="package-duration">{p.duration}</p>
@@ -78,7 +80,7 @@ export default function Offers() {
                 className={`btn btn-sm btn-block ${p.featured ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => pickNeed(p.need)}
               >
-                Minta usulan tertulis
+                {t.cta}
               </a>
             </article>
           ))}
@@ -89,7 +91,7 @@ export default function Offers() {
           {GUARANTEES.map((g) => {
             const Icon = GUARANTEE_ICONS[g.icon] || ShieldCheck
             return (
-              <li key={g.title}>
+              <li key={g.icon}>
                 <Icon size={22} />
                 <span>
                   <strong>{g.title}</strong>
@@ -109,7 +111,7 @@ export default function Offers() {
             <h3>{WORK_SCHEDULE.title}</h3>
             <p>{WORK_SCHEDULE.desc}</p>
           </div>
-          <ul className="worktime-days" aria-label="Hari pengerjaan">
+          <ul className="worktime-days" aria-label={t.workDays}>
             {WORK_SCHEDULE.days.map((d) => (
               <li key={d}>{d}</li>
             ))}
